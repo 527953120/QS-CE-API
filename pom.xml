@@ -25,7 +25,7 @@
         <depend.adventure-text-minimessage>4.16.0</depend.adventure-text-minimessage>
         <depend.adventure-text-serializer-ansi>4.16.0</depend.adventure-text-serializer-ansi>
         <depend.adventure-text-serializer-gson-legacy-impl>4.16.0</depend.adventure-text-serializer-gson-legacy-impl>
-        <depend.adventure-text-serializer-json>4.16.0</depend.adventure-text-serializer-json>
+        <depend.adventure-text-serializer-json>5.1.1</depend.adventure-text-serializer-json>
         <depend.adventure-text-serializer-json-legacy-impl>4.16.0</depend.adventure-text-serializer-json-legacy-impl>
         <depend.adventure-text-serializer-legacy>4.16.0</depend.adventure-text-serializer-legacy>
         <depend.adventure-text-serializer-plain>4.16.0</depend.adventure-text-serializer-plain>
