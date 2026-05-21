@@ -197,7 +197,7 @@
         <dependency>
             <groupId>io.th0rgal</groupId>
             <artifactId>oraxen</artifactId>
-            <version>1.189.0</version>
+            <version>1.213.0</version>
             <exclusions>
                 <exclusion>
                     <groupId>me.gabytm.util</groupId>
