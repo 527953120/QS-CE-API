@@ -46,6 +46,7 @@ public class VirtualDisplayItemManager {
 
   private static VirtualDisplayItemManager instance;
   public final Map<Long, Integer> shopEntities = new ConcurrentHashMap<>();
+  private final Map<Integer, Long> entityShops = new ConcurrentHashMap<>();
   protected final Map<String, PacketHandler<?>> packetHandlers = new LinkedHashMap<>();
   @Getter
   private final Map<ShopChunk, List<VirtualDisplayItem<?>>> chunksMapping = new ConcurrentHashMap<>();
@@ -164,6 +165,37 @@ public class VirtualDisplayItemManager {
   public int generateEntityId() {
 
     return entityIdCounter.getAndDecrement();
+  }
+
+  /**
+   * 注册虚拟悬浮展示物的实体 ID。
+   * <p>
+   * QuickShop 的虚拟展示物没有真实 Bukkit Entity，因此外部插件需要通过这里维护的映射识别它。
+   *
+   * @param shopId   shop id
+   * @param entityId client-side entity id
+   */
+  public void registerVirtualDisplayEntity(final long shopId, final int entityId) {
+
+    shopEntities.put(shopId, entityId);
+    entityShops.put(entityId, shopId);
+  }
+
+  /**
+   * 注销虚拟悬浮展示物的实体 ID。
+   *
+   * @param shopId   shop id
+   * @param entityId client-side entity id
+   */
+  public void unregisterVirtualDisplayEntity(final long shopId, final int entityId) {
+
+    shopEntities.remove(shopId, entityId);
+    entityShops.remove(entityId, shopId);
+  }
+
+  public Long getShopIdByEntityId(final int entityId) {
+
+    return entityShops.get(entityId);
   }
 
   @NotNull

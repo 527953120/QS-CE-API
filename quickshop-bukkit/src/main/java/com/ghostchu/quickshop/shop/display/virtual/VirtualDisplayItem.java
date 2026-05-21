@@ -23,12 +23,14 @@ import com.ghostchu.quickshop.api.event.display.ShopDisplayItemSpawnEvent;
 import com.ghostchu.quickshop.api.event.packet.send.PacketHandlerSendDestroyEvent;
 import com.ghostchu.quickshop.api.event.packet.send.PacketHandlerSendMetaEvent;
 import com.ghostchu.quickshop.api.event.packet.send.PacketHandlerSendSpawnEvent;
+import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.ShopChunk;
 import com.ghostchu.quickshop.api.shop.display.DisplayType;
 import com.ghostchu.quickshop.api.shop.display.PacketFactory;
 import com.ghostchu.quickshop.shop.SimpleShopChunk;
 import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
+import com.ghostchu.quickshop.shop.display.SimpleShopDisplayRegistry;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.simplereloadlib.Reloadable;
@@ -73,13 +75,14 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
 
     this.entityID = manager.generateEntityId();
     this.manager = manager;
-    this.manager.shopEntities.put(shop.getShopId(), entityID);
     this.packetFactory = packetFactory;
 
     if(getDisplayLocation() != null) {
 
       this.spawnPacket = packetFactory.createSpawnPacket(entityID, getDisplayLocation());
-      this.metaPacket = packetFactory.createMetaDataPacket(entityID, checkEnchants(getOriginalItemStack().clone()));
+      final ItemStack displayStack = ((SimpleShopDisplayRegistry)QuickShop.getInstance().getShopDisplayRegistry())
+              .markVirtualDisplayItemStack(getOriginalItemStack());
+      this.metaPacket = packetFactory.createMetaDataPacket(entityID, checkEnchants(displayStack));
       this.velocityPacket = packetFactory.createVelocityPacket(entityID);
       this.destroyPacket = packetFactory.createDestroyPacket(entityID);
 
@@ -160,6 +163,7 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   @Override
   public void remove(final boolean dontTouchWorld) {
 
+    manager.unregisterVirtualDisplayEntity(shop.getShopId(), entityID);
     final Iterator<UUID> iterator = packetSenders.iterator();
     while(iterator.hasNext()) {
 
@@ -230,6 +234,7 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   private void load() {
 
     Util.ensureThread(false);
+    manager.registerVirtualDisplayEntity(shop.getShopId(), entityID);
     //some time shop can be loaded when world isn't loaded
     chunkLocation = SimpleShopChunk.fromLocation(shop.bukkitLocation());
     manager.put(chunkLocation, this);

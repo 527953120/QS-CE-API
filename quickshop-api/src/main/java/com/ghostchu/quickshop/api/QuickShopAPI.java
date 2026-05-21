@@ -12,6 +12,7 @@ import com.ghostchu.quickshop.api.shop.PlayerFinder;
 import com.ghostchu.quickshop.api.shop.ShopControlPanelManager;
 import com.ghostchu.quickshop.api.shop.ShopItemBlackList;
 import com.ghostchu.quickshop.api.shop.ShopManager;
+import com.ghostchu.quickshop.api.shop.display.ShopDisplayRegistry;
 import com.ghostchu.quickshop.api.shop.interaction.InteractionManager;
 import com.ghostchu.quickshop.api.shop.tag.TagManager;
 import com.vdurmont.semver4j.Semver;
@@ -179,6 +180,16 @@ public interface QuickShopAPI {
    * @return Shop manager
    */
   ShopManager getShopManager();
+
+  /**
+   * Gets the display registry for identifying QuickShop display items.
+   * <p>
+   * 中文说明：虚拟悬浮掉落物没有真实 Bukkit Entity，外部插件需要通过该注册表识别 QuickShop 展示物。
+   *
+   * @return the display registry
+   */
+  @NotNull
+  ShopDisplayRegistry getShopDisplayRegistry();
 
   /**
    * Getting text manager that allow addon to create a user language locale based message

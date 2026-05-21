@@ -27,6 +27,7 @@ import com.ghostchu.quickshop.api.shop.ShopControlPanelManager;
 import com.ghostchu.quickshop.api.shop.ShopItemBlackList;
 import com.ghostchu.quickshop.api.shop.ShopManager;
 import com.ghostchu.quickshop.api.shop.display.DisplayType;
+import com.ghostchu.quickshop.api.shop.display.ShopDisplayRegistry;
 import com.ghostchu.quickshop.api.shop.tag.TagManager;
 import com.ghostchu.quickshop.command.QuickShopCommand;
 import com.ghostchu.quickshop.command.SimpleCommandManager;
@@ -78,6 +79,7 @@ import com.ghostchu.quickshop.shop.SimpleShopPermissionManager;
 import com.ghostchu.quickshop.shop.controlpanel.SimpleShopControlPanel;
 import com.ghostchu.quickshop.shop.controlpanel.SimpleShopControlPanelManager;
 import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
+import com.ghostchu.quickshop.shop.display.SimpleShopDisplayRegistry;
 import com.ghostchu.quickshop.shop.display.virtual.VirtualDisplayItemManager;
 import com.ghostchu.quickshop.shop.interaction.QuickShopInteractionManager;
 import com.ghostchu.quickshop.shop.inventory.BukkitInventoryWrapperManager;
@@ -215,6 +217,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private final Map<String, String> addonRegisteredMapping = new HashMap<>();
   @Getter
   private final QuickShopBukkit javaPlugin;
+  private final ShopDisplayRegistry shopDisplayRegistry;
   private final Logger logger;
   private final Platform platform;
   @Getter
@@ -352,6 +355,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public QuickShop(final QuickShopBukkit javaPlugin, final Logger logger, final Platform platform) {
 
     this.javaPlugin = javaPlugin;
+    this.shopDisplayRegistry = new SimpleShopDisplayRegistry(this);
     this.logger = logger;
     this.platform = platform;
     this.helperMethods = new BukkitHelper();
@@ -674,6 +678,12 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public ShopManager getShopManager() {
 
     return this.shopManager;
+  }
+
+  @Override
+  public @NotNull ShopDisplayRegistry getShopDisplayRegistry() {
+
+    return this.shopDisplayRegistry;
   }
 
   @Override
